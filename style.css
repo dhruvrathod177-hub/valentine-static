@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ✅ ENABLE ONLY WEB PAGE SCROLL */
+html, body {
+  height: auto;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at top, #1b0f1a, #050008);
+  min-height: 100vh;
+  color: white;
+}
+
+/* SCREENS */
+.screen {
+  position: relative;
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.8s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+/* NEON TEXT */
+.neon {
+  font-size: clamp(28px, 6vw, 48px);
+  text-shadow: 0 0 15px #ff5ea8, 0 0 30px #ff2f92;
+}
+
+.neon.small {
+  font-size: 34px;
+}
+
+/* INPUT + BUTTON */
+input {
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  margin-top: 12px;
+  width: 260px;
+  text-align: center;
+}
+
+button {
+  margin-top: 16px;
+  padding: 12px 32px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #ff5ea8, #ff2f92);
+  color: white;
+  cursor: pointer;
+}
+
+/* ERROR TEXT */
+#errorMsg {
+  margin-top: 10px;
+  color: #ff9acb;
+}
+
+/* ROSE PETALS */
+#petals span {
+  position: fixed;
+  top: -30px;
+  font-size: 22px;
+  animation: fall linear forwards;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* HEART BURST */
+.burst {
+  position: fixed;
+  font-size: 26px;
+  animation: burstUp 1.2s forwards;
+  z-index: 10;
+}
+
+@keyframes burstUp {
+  to {
+    transform: translateY(-200px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* CURSOR HEART */
+#cursor-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+/* SLIDESHOW */
+#slideshow {
+  margin-top: 24px;
+}
+
+#slideshow img {
+  width: 260px;
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+/* 💌 LOVE LETTER — NO INTERNAL SCROLL */
+#letter {
+  margin-top: 20px;
+  max-width: 320px;
+  line-height: 1.6;
+  opacity: 0.95;
+  white-space: pre-wrap;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  body {
+    min-height: 100dvh;
+  }
+}
